@@ -103,6 +103,13 @@
     "size": "Make it {size} cm wide",
     "all": "Correct everything"
   },
+  "route": {
+    "code": "Your code",
+    "company": "A company",
+    "page": "Your page",
+    "phone": "The phone",
+    "unknown": "We cannot see"
+  },
   "who": {
     "title": "Who controls this code?",
     "direct": "Direct",

@@ -103,6 +103,13 @@
     "size": "Bëje {size} cm të gjerë",
     "all": "Rregulloji të gjitha"
   },
+  "route": {
+    "code": "Kodi yt",
+    "company": "Një kompani",
+    "page": "Faqja jote",
+    "phone": "Telefoni",
+    "unknown": "Nuk e shohim dot"
+  },
   "who": {
     "title": "Kush e kontrollon këtë kod?",
     "direct": "I drejtpërdrejtë",

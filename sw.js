@@ -24,6 +24,7 @@ const FILES = [
   "js/pixels.js",
   "js/png.js",
   "js/reader.js",
+  "js/route.js",
   "js/save.js",
   "js/vendor/qr/index.js",
   "js/vendor/zxing-wasm/es/reader/index.js",
