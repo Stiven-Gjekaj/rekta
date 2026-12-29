@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 624 188" width="624" height="188" role="img" aria-label="Rekta">
   <title>Rekta</title>
 
-  <!-- The page uses the same ink and the same blue. -->
-  <rect width="624" height="188" rx="16" fill="#10162a"/>
+  <!-- The page uses the same green. -->
+  <rect width="624" height="188" rx="16" fill="#00653b"/>
   <rect x="6" y="6" width="612" height="176" rx="11"
-        fill="none" stroke="#8fa5ff" stroke-opacity="0.3" stroke-width="2"/>
+        fill="none" stroke="#ffffff" stroke-width="4"/>
 
   <!-- The corner of a QR code, on a grid of 12 units. -->
-  <path fill="#8fa5ff" fill-rule="evenodd" d="M64 44h84v84h-84zM76 56v60h60v-60zM88 68h36v36h-36z"/>
+  <path fill="#ffffff" fill-rule="evenodd" d="M64 44h84v84h-84zM76 56v60h60v-60zM88 68h36v36h-36z"/>
 
   <!-- "REKTA", on the same grid. -->
-  <path fill="#f1f3fa" d="M212 44h48v12h-48zM212 56h12v12h-12zM260 56h12v12h-12zM212 68h12v12h-12zM260 68h12v12h-12zM212 80h48v12h-48zM212 92h12v12h-12zM236 92h12v12h-12zM212 104h12v12h-12zM248 104h12v12h-12zM212 116h12v12h-12zM260 116h12v12h-12zM284 44h60v12h-60zM284 56h12v12h-12zM284 68h12v12h-12zM284 80h48v12h-48zM284 92h12v12h-12zM284 104h12v12h-12zM284 116h60v12h-60zM356 44h12v12h-12zM404 44h12v12h-12zM356 56h12v12h-12zM392 56h12v12h-12zM356 68h12v12h-12zM380 68h12v12h-12zM356 80h24v12h-24zM356 92h12v12h-12zM380 92h12v12h-12zM356 104h12v12h-12zM392 104h12v12h-12zM356 116h12v12h-12zM404 116h12v12h-12zM428 44h60v12h-60zM452 56h12v12h-12zM452 68h12v12h-12zM452 80h12v12h-12zM452 92h12v12h-12zM452 104h12v12h-12zM452 116h12v12h-12zM512 44h36v12h-36zM500 56h12v12h-12zM548 56h12v12h-12zM500 68h12v12h-12zM548 68h12v12h-12zM500 80h60v12h-60zM500 92h12v12h-12zM548 92h12v12h-12zM500 104h12v12h-12zM548 104h12v12h-12zM500 116h12v12h-12zM548 116h12v12h-12z"/>
+  <path fill="#ffffff" d="M212 44h48v12h-48zM212 56h12v12h-12zM260 56h12v12h-12zM212 68h12v12h-12zM260 68h12v12h-12zM212 80h48v12h-48zM212 92h12v12h-12zM236 92h12v12h-12zM212 104h12v12h-12zM248 104h12v12h-12zM212 116h12v12h-12zM260 116h12v12h-12zM284 44h60v12h-60zM284 56h12v12h-12zM284 68h12v12h-12zM284 80h48v12h-48zM284 92h12v12h-12zM284 104h12v12h-12zM284 116h60v12h-60zM356 44h12v12h-12zM404 44h12v12h-12zM356 56h12v12h-12zM392 56h12v12h-12zM356 68h12v12h-12zM380 68h12v12h-12zM356 80h24v12h-24zM356 92h12v12h-12zM380 92h12v12h-12zM356 104h12v12h-12zM392 104h12v12h-12zM356 116h12v12h-12zM404 116h12v12h-12zM428 44h60v12h-60zM452 56h12v12h-12zM452 68h12v12h-12zM452 80h12v12h-12zM452 92h12v12h-12zM452 104h12v12h-12zM452 116h12v12h-12zM512 44h36v12h-36zM500 56h12v12h-12zM548 56h12v12h-12zM500 68h12v12h-12zM548 68h12v12h-12zM500 80h60v12h-60zM500 92h12v12h-12zM548 92h12v12h-12zM500 104h12v12h-12zM548 104h12v12h-12zM500 116h12v12h-12zM548 116h12v12h-12z"/>
 
-  <!-- The measuring line of the page. -->
-  <path fill="#8fa5ff" d="M64 142h4v20h-4zM556 142h4v20h-4zM68 150h488v4h-488z"/>
+  <!-- The straight road of the page. -->
+  <path fill="#ff9417" d="M64 148H536V140L560 152L536 164V156H64z"/>
 </svg>
