@@ -6,12 +6,12 @@
 
 _One page makes codes, one page checks them, and nothing leaves your browser._
 
-[![CI](https://img.shields.io/github/actions/workflow/status/Stiven-Gjekaj/rekta/ci.yml?branch=main&style=for-the-badge&label=ci&labelColor=1f3fd6&logo=githubactions&logoColor=ffffff)](https://github.com/Stiven-Gjekaj/rekta/actions/workflows/ci.yml)
-![JavaScript](https://img.shields.io/badge/javascript-1f3fd6?style=for-the-badge&logo=javascript&logoColor=ffffff)
-![No build step](https://img.shields.io/badge/no_build_step-3a57de?style=for-the-badge)
-![Works offline](https://img.shields.io/badge/works_offline-5670e6?style=for-the-badge)
-![English and Albanian](https://img.shields.io/badge/english_%7C_shqip-7389ee?style=for-the-badge)
-[![GPL-3.0 licence](https://img.shields.io/badge/gpl--3.0_licence-8fa5ff?style=for-the-badge)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/Stiven-Gjekaj/rekta/ci.yml?branch=main&style=for-the-badge&label=ci&labelColor=00653b&logo=githubactions&logoColor=ffffff)](https://github.com/Stiven-Gjekaj/rekta/actions/workflows/ci.yml)
+![JavaScript](https://img.shields.io/badge/javascript-00653b?style=for-the-badge&logo=javascript&logoColor=ffffff)
+![No build step](https://img.shields.io/badge/no_build_step-1a7a50?style=for-the-badge)
+![Works offline](https://img.shields.io/badge/works_offline-338f66?style=for-the-badge)
+![English and Albanian](https://img.shields.io/badge/english_%7C_shqip-4a9f7a?style=for-the-badge)
+[![GPL-3.0 licence](https://img.shields.io/badge/gpl--3.0_licence-b35c00?style=for-the-badge)](LICENSE)
 
 <p align="center">
   <a href="https://stiven-gjekaj.github.io/rekta/"><b>Open the page</b></a> |
@@ -104,6 +104,7 @@ If the code is not direct, the page asks you for the final address.
 
 Each test gives pass or fail, and the page suggests a safe size.
 There is no score.
+The page also shows the picture that each test used.
 
 ---
 
@@ -123,12 +124,12 @@ There is no score.
 
 | Area | Files | Lines | Responsibility |
 | ---- | ----- | ----- | -------------- |
-| **Page** | `js/`, `index.html`, `sw.js` | 1660 | The two pages, the codes, the check, and offline use |
+| **Page** | `js/`, `index.html`, `sw.js` | 1733 | The two pages, the codes, the check, and offline use |
 | **Print tests** | `tests/` | 45 | One file for each test, and the list of them |
 | **Companies** | `data/` | 39 | One line for each of 37 companies |
-| **Languages** | `lang/` | 314 | One text file for each language |
-| **Style** | `css/` | 599 | The layout, light and dark, and the test sheet |
-| **Total** | **30 files** | **2657** | Not counting 574 lines of tests and the two libraries |
+| **Languages** | `lang/` | 330 | One text file for each language |
+| **Style** | `css/` | 878 | The layout, light and dark, and the test sheet |
+| **Total** | **31 files** | **3025** | Not counting 575 lines of tests, the two libraries, and the typeface |
 
 | Document | Contents |
 | -------- | -------- |
@@ -200,6 +201,8 @@ MIT licence.
 under the MIT licence.
 It contains [zxing-cpp](https://github.com/zxing-cpp/zxing-cpp), under the
 Apache-2.0 licence.
+[Overpass](https://github.com/RedHatOfficial/Overpass) by the Overpass
+Project Authors is the typeface, under the SIL Open Font License 1.1.
 
 "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
 
