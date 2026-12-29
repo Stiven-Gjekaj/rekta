@@ -1,0 +1,591 @@
+:root {
+  --paper: #ffffff;
+  --panel: #f0f2f7;
+  --ink: #121a2f;
+  --soft: #4d5872;
+  --line: #c2c9d9;
+  --mark: #1f3fd6;
+  --on-mark: #ffffff;
+  --pass: #0b6b3a;
+  --fail: #b3201b;
+  font: 1.0625rem/1.5 system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #10162a;
+    --panel: #1a2340;
+    --ink: #f1f3fa;
+    --soft: #aab4cf;
+    --line: #43507a;
+    --mark: #8fa5ff;
+    --on-mark: #10162a;
+    --pass: #57d08d;
+    --fail: #ff8a80;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+header,
+main,
+footer {
+  width: 100%;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 0 max(1rem, env(safe-area-inset-right)) 0 max(1rem, env(safe-area-inset-left));
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+#language {
+  margin-left: auto;
+}
+
+/* The brand stands on a measuring line, as each code does. */
+.brand {
+  padding: 0 0.1rem 0.25rem;
+  background:
+    linear-gradient(var(--mark) 0 0) left bottom / 3px 0.65rem,
+    linear-gradient(var(--mark) 0 0) right bottom / 3px 0.65rem,
+    linear-gradient(var(--mark) 0 0) center bottom 0.25rem / 100% 3px;
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.8rem;
+  border-radius: 0.5rem;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav a[aria-current] {
+  background: var(--panel);
+  color: var(--mark);
+}
+
+main {
+  flex: 1;
+}
+
+footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+h1 {
+  margin: 1.25rem 0 0.25rem;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+
+h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+p {
+  margin: 0 0 0.75rem;
+  max-width: 40rem;
+}
+
+.lead {
+  margin-bottom: 1.5rem;
+  color: var(--soft);
+}
+
+.soft,
+small {
+  color: var(--soft);
+}
+
+small {
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.problem {
+  color: var(--fail);
+  font-weight: 600;
+}
+
+.problem:empty {
+  display: none;
+}
+
+h1:focus,
+.verdict:focus {
+  outline: none;
+}
+
+:focus-visible,
+.types input:focus-visible + span,
+.button:focus-within {
+  outline: 3px solid var(--mark);
+  outline-offset: 2px;
+}
+
+.bench {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 56rem) {
+  .bench {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 3rem;
+  }
+}
+
+/* The form. */
+fieldset {
+  min-width: 0;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 0.6rem;
+  padding: 0;
+  font-weight: 700;
+}
+
+.fields {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.3rem;
+  align-content: end;
+  min-width: 0;
+  font-weight: 600;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: end;
+}
+
+input,
+select,
+textarea,
+button,
+.button {
+  min-height: 2.9rem;
+  max-width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  font-weight: 400;
+}
+
+input:user-invalid {
+  border-color: var(--fail);
+}
+
+textarea {
+  resize: vertical;
+}
+
+input[type="range"] {
+  padding: 0;
+  accent-color: var(--mark);
+}
+
+input[type="color"] {
+  width: 3.4rem;
+  padding: 0.25rem;
+  cursor: pointer;
+}
+
+.tick {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+}
+
+.tick input {
+  width: 1.3rem;
+  min-height: 1.3rem;
+  margin: 0;
+  accent-color: var(--mark);
+}
+
+button,
+.button {
+  display: inline-block;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.action {
+  border-color: var(--mark);
+  background: var(--mark);
+  color: var(--on-mark);
+}
+
+.small {
+  min-height: 2.5rem;
+  padding: 0.3rem 0.75rem;
+}
+
+.types {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.4rem;
+}
+
+.types label {
+  position: relative;
+}
+
+.types input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.types span {
+  display: grid;
+  place-items: center;
+  min-height: 2.9rem;
+  padding: 0.25rem;
+  border: 1.5px solid var(--line);
+  border-radius: 0.5rem;
+  font-weight: 600;
+}
+
+.types input:checked + span {
+  border-color: var(--mark);
+  background: var(--mark);
+  color: var(--on-mark);
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.swatch {
+  width: 2.9rem;
+  padding: 0;
+  border: 1.5px solid var(--line);
+}
+
+.swatch[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4.5px var(--mark);
+}
+
+/* The result. */
+.output {
+  display: grid;
+  gap: 1.75rem;
+  min-width: 0;
+}
+
+.output > section {
+  min-width: 0;
+}
+
+.blank {
+  display: grid;
+  place-items: center;
+  gap: 1rem;
+  min-height: 16rem;
+  padding: 1.5rem;
+  border: 2px dashed var(--line);
+  border-radius: 0.75rem;
+  text-align: center;
+}
+
+.blank p {
+  margin: 0;
+}
+
+/* The code stands on white paper with crop marks, also in the dark. */
+.proof {
+  --cut: #121a2f;
+  width: min(100%, 22rem);
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 1rem;
+  background:
+    linear-gradient(var(--cut) 0 0) 1.5rem 0 / 1px 0.9rem,
+    linear-gradient(var(--cut) 0 0) 0 1.5rem / 0.9rem 1px,
+    linear-gradient(var(--cut) 0 0) right 1.5rem top 0 / 1px 0.9rem,
+    linear-gradient(var(--cut) 0 0) right 0 top 1.5rem / 0.9rem 1px,
+    #ffffff;
+  background-repeat: no-repeat;
+  color: #121a2f;
+}
+
+.proof img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.measure {
+  margin: 0 auto;
+  border: solid #1f3fd6;
+  border-width: 0 2px;
+  background: linear-gradient(#1f3fd6 0 0) center / 100% 2px no-repeat;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.measure span {
+  padding: 0 0.5rem;
+  background: #ffffff;
+}
+
+.verdict {
+  padding: 1.1rem 1.25rem;
+  border-radius: 0.75rem;
+  background: var(--panel);
+}
+
+.verdict.pass h2 {
+  color: var(--pass);
+}
+
+.verdict.fail h2 {
+  color: var(--fail);
+}
+
+.verdict .action {
+  margin-bottom: 0.75rem;
+}
+
+.tests {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1rem 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.tests li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 1rem;
+}
+
+.tests .soft {
+  grid-column: 1 / -1;
+  font-size: 0.95rem;
+}
+
+.mark {
+  font-weight: 700;
+}
+
+.pass .mark {
+  color: var(--pass);
+}
+
+.fail .mark {
+  color: var(--fail);
+}
+
+.who .answer {
+  margin-bottom: 0.25rem;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.who.company .answer {
+  color: var(--fail);
+}
+
+.who p {
+  overflow-wrap: anywhere;
+}
+
+.who form {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.who form p {
+  margin: 0;
+}
+
+pre {
+  max-height: 16rem;
+  margin: 0 0 0.75rem;
+  padding: 0.75rem 1rem;
+  overflow: auto;
+  border-radius: 0.5rem;
+  background: var(--panel);
+  font: 0.95rem/1.5 ui-monospace, monospace;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.saves {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 0.6rem;
+}
+
+.saves button {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.7rem 0.5rem;
+}
+
+video,
+.given {
+  display: block;
+  max-width: 100%;
+  max-height: 22rem;
+  margin-bottom: 0.75rem;
+  border-radius: 0.5rem;
+}
+
+video {
+  width: 100%;
+  background: #000000;
+}
+
+.only-read {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* The test sheet. Each length is a real length on the paper. */
+#sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  body {
+    display: block;
+    background: #ffffff;
+    color: #000000;
+    font-size: 11pt;
+  }
+
+  body > :not(#sheet) {
+    display: none;
+  }
+
+  #sheet {
+    display: block;
+  }
+
+  #sheet h1 {
+    margin: 0 0 4mm;
+    font-size: 18pt;
+  }
+
+  #sheet img {
+    display: block;
+    margin: 4mm 0 0;
+  }
+
+  #sheet pre {
+    max-height: none;
+    padding: 0;
+    background: none;
+  }
+
+  .five {
+    width: 50mm;
+    height: 4mm;
+    margin: 1mm 0 2mm;
+    border: solid #000000;
+    border-width: 0 0.3mm 0.3mm;
+  }
+}

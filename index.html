@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Make a QR code with no company in the middle, and check it before you print it. Free, with no account, and your data never leaves your browser." />
+    <title>Rekta</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#make">rekta</a>
+      <nav></nav>
+      <div id="language"></div>
+    </header>
+    <main id="screen"></main>
+    <footer></footer>
+    <div id="sheet" aria-hidden="true"></div>
+    <noscript>
+      <p lang="en">This page needs JavaScript.</p>
+      <p lang="sq">Kjo faqe ka nevojë për JavaScript.</p>
+    </noscript>
+  </body>
+</html>
