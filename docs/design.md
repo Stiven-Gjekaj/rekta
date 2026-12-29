@@ -23,6 +23,22 @@ Rekta makes a QR code and checks it before a person prints it.
 4. One button sends the content to the first page as a clean, direct code. If the
    code is not direct, the page asks for the final address.
 
+## The road sign
+
+"Rekta" also means "straight", so the page looks like a road sign.
+
+- A straight road is a direct code. The road bends only when a company is in the
+  middle. It ends in dots when the answer is "unknown".
+- Orange shows a company in the middle, as an orange sign shows a detour. The
+  page uses it for nothing else.
+- Green with a white line shows a pass, and red shows a bad result. The words
+  always say the same as the color.
+- The typeface is Overpass. Its letters come from the signs of highways, which
+  people read from far away.
+- The page shows the picture that each test used. A person can then see why a
+  test did not pass.
+- The code stands between crop marks, because the page is about paper.
+
 ## Decisions
 
 - Plain HTML, CSS, and JavaScript. There is no framework and no build step.

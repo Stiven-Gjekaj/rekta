@@ -31,6 +31,7 @@ js/checkPage.js       gets a picture, or a frame from js/camera.js
   -> js/check.js      does each test and finds the safe size and the reason
   -> tests/index.js   gives the print tests
   -> js/control.js    says who controls the code, from data/companies.json
+  -> js/parts.js      shows the result, with the road from js/route.js
 ```
 
 A new code goes through the same check as a picture.
@@ -49,6 +50,9 @@ Each test is one object with two parts:
 `reads(picture)` returns a promise of `true` if the reader finds the correct
 content in that picture.
 `squareMm` is the width of one square on the paper.
+
+`js/check.js` keeps the last picture that a test gave to `reads`.
+The page shows that picture with the result.
 
 [CONTRIBUTING.md](../CONTRIBUTING.md#add-a-print-test) has a full example.
 
