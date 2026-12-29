@@ -467,11 +467,11 @@ button:disabled {
   font-weight: 700;
 }
 
-.pass .mark {
+li.pass .mark {
   color: var(--pass);
 }
 
-.fail .mark {
+li.fail .mark {
   color: var(--fail);
 }
 
