@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+# The tests only read the code, so the token gets no more than that.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Run the tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      # 22 is the oldest version that the README names. A run on a newer
+      # version cannot show that the oldest one still operates.
+      - name: Install Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      # There is no install step, because the project has no dependencies.
+      - name: Run the tests
+        run: npm test
