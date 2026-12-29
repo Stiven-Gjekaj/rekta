@@ -1,0 +1,154 @@
+{
+  "app": {
+    "title": "Rekta: make a QR code and check it before you print it",
+    "nav": "Pages",
+    "make": "Make a code",
+    "check": "Check a code",
+    "language": "Language",
+    "privacy": "Everything happens in this browser. Your text and your pictures go nowhere, and there is no account.",
+    "source": "The source code is on GitHub: Stiven-Gjekaj/rekta. License: GPL-3.0.",
+    "loadError": "The page did not load fully. Check your internet connection, then load the page again."
+  },
+  "make": {
+    "title": "Make a QR code",
+    "lead": "Your data goes directly into the code. No company is in the middle, and the code never expires.",
+    "type": "What is in the code?",
+    "empty": "Your code appears here when you fill in the form."
+  },
+  "types": {
+    "link": "Link",
+    "wifi": "Wi-Fi",
+    "contact": "Contact",
+    "text": "Text"
+  },
+  "fields": {
+    "address": "Web address",
+    "addressHint": "For example: example.com/menu",
+    "networkName": "Name of the network",
+    "password": "Password",
+    "security": "Security",
+    "wpa": "WPA (most networks)",
+    "wep": "WEP (old)",
+    "open": "No password",
+    "hidden": "The network is hidden",
+    "first": "First name",
+    "last": "Last name",
+    "phone": "Phone",
+    "email": "Email",
+    "company": "Company",
+    "website": "Website",
+    "text": "Text"
+  },
+  "problems": {
+    "address": "This web address is not complete. For example: example.com",
+    "password": "A Wi-Fi password has 8 characters or more."
+  },
+  "options": {
+    "title": "How it looks",
+    "color": "Color",
+    "size": "Width of the code on paper (cm)",
+    "distance": "Distance from the phone to the code (cm)",
+    "logo": "Logo",
+    "logoAdd": "Add a small logo",
+    "logoRemove": "Remove the logo",
+    "logoSize": "Size of the logo",
+    "logoError": "The browser cannot open this picture. Use a PNG, a JPG, or an SVG."
+  },
+  "result": {
+    "wait": "Doing the tests...",
+    "passed": "The code passed all tests",
+    "failed": "Correct this code before you print it",
+    "paper": "This does not promise that your print will scan. Print one test and scan it with two different phones.",
+    "size": "Smallest width that passed from {distance} cm: {size} cm",
+    "width": "{size} cm",
+    "content": "The code contains exactly this:",
+    "copy": "Copy the text",
+    "copied": "Copied",
+    "opens": "It opens this site: {host}",
+    "tests": "Print tests",
+    "pass": "Passed",
+    "fail": "Did not pass"
+  },
+  "tests": {
+    "shrink": {
+      "title": "Real size",
+      "what": "A phone looks at {size} cm of code from {distance} cm."
+    },
+    "blur": {
+      "title": "Blur",
+      "what": "The camera is not in focus, or the hand moves."
+    },
+    "fade": {
+      "title": "Pale ink",
+      "what": "The ink is weak, and the picture has grain."
+    },
+    "rotate": {
+      "title": "Turned paper",
+      "what": "The code is not straight in the picture."
+    }
+  },
+  "reasons": {
+    "size": "The code is too small to read from this distance.",
+    "contrast": "The color is too pale. A phone needs a dark code on a light background.",
+    "inverted": "The code is light on a dark background. Many phones cannot read that.",
+    "damage": "A part of the code is hidden, damaged, or not clear.",
+    "logo": "The logo hides too much of the code.",
+    "long": "The text is too long for a QR code. Make it shorter.",
+    "none": "No change to the color, the logo, or the size corrects this code. Make the text shorter."
+  },
+  "fix": {
+    "color": "Use black",
+    "logo": "Make the logo smaller",
+    "noLogo": "Remove the logo",
+    "size": "Make it {size} cm wide",
+    "all": "Correct everything"
+  },
+  "who": {
+    "title": "Who controls this code?",
+    "direct": "Direct",
+    "directData": "The data is in the code itself. No company is in the middle.",
+    "directLink": "The code opens this site itself. The site is not on our list of QR companies and link shorteners.",
+    "company": "Goes through {company}",
+    "companyText": "{company} is between the code and the final page. It can count the scans, change the page, or stop the code.",
+    "unknown": "Unknown",
+    "unknownText": "This address can send people to a different place. We cannot see where, because this page never opens it.",
+    "ask": "Where must the code lead? Open the code yourself and copy the final address from the browser.",
+    "final": "Final web address",
+    "still": "This address also goes through {company}. Give the address of the final page."
+  },
+  "save": {
+    "title": "Take it with you",
+    "svg": "Download SVG",
+    "svgHint": "For a print shop",
+    "png": "Download PNG",
+    "pngHint": "For a document",
+    "print": "Print a test sheet",
+    "printHint": "At the real size",
+    "tooWide": "The code is too wide for a test sheet on A4 paper. Print the SVG at its real size."
+  },
+  "check": {
+    "title": "Check a QR code",
+    "lead": "Use a picture of any code, also one that is already printed. This page never opens the link in it.",
+    "choose": "Choose a picture",
+    "camera": "Use the camera",
+    "stop": "Stop the camera",
+    "paste": "You can also paste a picture, or drop one here.",
+    "looking": "Hold the code in front of the camera.",
+    "denied": "The browser did not get permission to use the camera. Permit it in the settings, or choose a picture.",
+    "noCamera": "The browser found no camera that it can use. Choose a picture.",
+    "badFile": "The browser cannot open this file. Use a picture, for example a PNG or a JPG.",
+    "noCode": "No QR code found. Take the picture from nearer, with good light, and show the full code with its white edge.",
+    "others": "This picture has more than one code. This is the largest one.",
+    "picture": "The picture that you gave",
+    "clean": "Make a clean, direct code",
+    "cleanHint": "It has the same content, in black on white, at a size that passes.",
+    "notText": "This code contains data that is not text, so this page cannot copy it into a new code."
+  },
+  "sheet": {
+    "title": "QR test sheet",
+    "scale": "Print at 100 percent, or \"actual size\". Do not fit to the page.",
+    "ruler": "Measure this line. It must be 5 cm long.",
+    "scan": "Scan the code with two different phones from {distance} cm.",
+    "compare": "Make sure that each phone shows the content below."
+  }
+}

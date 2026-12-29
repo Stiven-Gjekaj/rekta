@@ -1,0 +1,154 @@
+{
+  "app": {
+    "title": "Rekta: krijo një kod QR dhe kontrolloje para se ta printosh",
+    "nav": "Faqet",
+    "make": "Krijo një kod",
+    "check": "Kontrollo një kod",
+    "language": "Gjuha",
+    "privacy": "Gjithçka ndodh në këtë shfletues. Teksti dhe pamjet e tua nuk shkojnë askund, dhe nuk ka llogari.",
+    "source": "Kodi burimor është në GitHub: Stiven-Gjekaj/rekta. Licenca: GPL-3.0.",
+    "loadError": "Faqja nuk u ngarkua plotësisht. Kontrollo lidhjen me internetin, pastaj ngarkoje përsëri."
+  },
+  "make": {
+    "title": "Krijo një kod QR",
+    "lead": "Të dhënat e tua futen drejtpërdrejt në kod. Nuk ka asnjë kompani në mes, dhe kodi nuk skadon kurrë.",
+    "type": "Çfarë përmban kodi?",
+    "empty": "Kodi yt shfaqet këtu kur ta plotësosh formularin."
+  },
+  "types": {
+    "link": "Lidhje",
+    "wifi": "Wi-Fi",
+    "contact": "Kontakt",
+    "text": "Tekst"
+  },
+  "fields": {
+    "address": "Adresa e internetit",
+    "addressHint": "Për shembull: example.com/menu",
+    "networkName": "Emri i rrjetit",
+    "password": "Fjalëkalimi",
+    "security": "Siguria",
+    "wpa": "WPA (shumica e rrjeteve)",
+    "wep": "WEP (i vjetër)",
+    "open": "Pa fjalëkalim",
+    "hidden": "Rrjeti është i fshehur",
+    "first": "Emri",
+    "last": "Mbiemri",
+    "phone": "Telefoni",
+    "email": "Emaili",
+    "company": "Kompania",
+    "website": "Faqja e internetit",
+    "text": "Teksti"
+  },
+  "problems": {
+    "address": "Kjo adresë nuk është e plotë. Për shembull: example.com",
+    "password": "Fjalëkalimi i Wi-Fi ka të paktën 8 shenja."
+  },
+  "options": {
+    "title": "Si duket",
+    "color": "Ngjyra",
+    "size": "Gjerësia e kodit në letër (cm)",
+    "distance": "Largësia nga telefoni te kodi (cm)",
+    "logo": "Logoja",
+    "logoAdd": "Shto një logo të vogël",
+    "logoRemove": "Hiqe logon",
+    "logoSize": "Madhësia e logos",
+    "logoError": "Shfletuesi nuk mund ta hapë këtë pamje. Përdor PNG, JPG ose SVG."
+  },
+  "result": {
+    "wait": "Po bëhen testet...",
+    "passed": "Kodi i kaloi të gjitha testet",
+    "failed": "Rregulloje këtë kod para se ta printosh",
+    "paper": "Kjo nuk premton që kodi i printuar do të skanohet. Printo një provë dhe skanoje me dy telefona të ndryshëm.",
+    "size": "Gjerësia më e vogël që kaloi nga {distance} cm: {size} cm",
+    "width": "{size} cm",
+    "content": "Kodi përmban saktësisht këtë:",
+    "copy": "Kopjo tekstin",
+    "copied": "U kopjua",
+    "opens": "Hap këtë faqe: {host}",
+    "tests": "Testet e printimit",
+    "pass": "Kaloi",
+    "fail": "Nuk kaloi"
+  },
+  "tests": {
+    "shrink": {
+      "title": "Madhësia reale",
+      "what": "Një telefon e sheh kodin prej {size} cm nga {distance} cm larg."
+    },
+    "blur": {
+      "title": "Turbullimi",
+      "what": "Kamera nuk është e fokusuar, ose dora lëviz."
+    },
+    "fade": {
+      "title": "Boja e zbehtë",
+      "what": "Boja është e dobët, dhe pamja ka kokrriza."
+    },
+    "rotate": {
+      "title": "Letra e kthyer",
+      "what": "Kodi nuk është drejt në pamje."
+    }
+  },
+  "reasons": {
+    "size": "Kodi është shumë i vogël për t'u lexuar nga kjo largësi.",
+    "contrast": "Ngjyra është shumë e zbehtë. Telefonit i duhet një kod i errët mbi sfond të çelët.",
+    "inverted": "Kodi është i çelët mbi sfond të errët. Shumë telefona nuk mund ta lexojnë.",
+    "damage": "Një pjesë e kodit është e fshehur, e dëmtuar ose e paqartë.",
+    "logo": "Logoja fsheh një pjesë shumë të madhe të kodit.",
+    "long": "Teksti është shumë i gjatë për një kod QR. Shkurtoje.",
+    "none": "Asnjë ndryshim i ngjyrës, i logos ose i madhësisë nuk e rregullon këtë kod. Shkurtoje tekstin."
+  },
+  "fix": {
+    "color": "Përdor të zezën",
+    "logo": "Zvogëloje logon",
+    "noLogo": "Hiqe logon",
+    "size": "Bëje {size} cm të gjerë",
+    "all": "Rregulloji të gjitha"
+  },
+  "who": {
+    "title": "Kush e kontrollon këtë kod?",
+    "direct": "I drejtpërdrejtë",
+    "directData": "Të dhënat janë në vetë kodin. Nuk ka asnjë kompani në mes.",
+    "directLink": "Kodi e hap vetë këtë faqe. Faqja nuk është në listën tonë të kompanive QR dhe të shkurtuesve të lidhjeve.",
+    "company": "Kalon përmes {company}",
+    "companyText": "{company} është midis kodit dhe faqes përfundimtare. Mund t'i numërojë skanimet, ta ndryshojë faqen ose ta ndalojë kodin.",
+    "unknown": "I panjohur",
+    "unknownText": "Kjo adresë mund t'i çojë njerëzit në një vend tjetër. Nuk mund ta shohim se ku, sepse kjo faqe nuk e hap kurrë.",
+    "ask": "Ku duhet të çojë kodi? Hape vetë kodin dhe kopjo adresën përfundimtare nga shfletuesi.",
+    "final": "Adresa përfundimtare",
+    "still": "Edhe kjo adresë kalon përmes {company}. Jep adresën e faqes përfundimtare."
+  },
+  "save": {
+    "title": "Merre me vete",
+    "svg": "Shkarko SVG",
+    "svgHint": "Për shtypshkronjën",
+    "png": "Shkarko PNG",
+    "pngHint": "Për një dokument",
+    "print": "Printo një fletë prove",
+    "printHint": "Në madhësinë reale",
+    "tooWide": "Kodi është shumë i gjerë për një fletë prove A4. Printoje SVG-në në madhësinë reale."
+  },
+  "check": {
+    "title": "Kontrollo një kod QR",
+    "lead": "Përdor një pamje të çdo kodi, edhe të një kodi të printuar. Kjo faqe nuk e hap kurrë lidhjen që ka brenda.",
+    "choose": "Zgjidh një pamje",
+    "camera": "Përdor kamerën",
+    "stop": "Ndaloje kamerën",
+    "paste": "Mund edhe të ngjitësh një pamje, ose ta lëshosh këtu.",
+    "looking": "Mbaje kodin përpara kamerës.",
+    "denied": "Shfletuesi nuk mori leje për kamerën. Jepe lejen te cilësimet, ose zgjidh një pamje.",
+    "noCamera": "Shfletuesi nuk gjeti kamerë që mund ta përdorë. Zgjidh një pamje.",
+    "badFile": "Shfletuesi nuk mund ta hapë këtë skedar. Përdor një pamje, për shembull PNG ose JPG.",
+    "noCode": "Nuk u gjet asnjë kod QR. Bëje pamjen nga më afër, me dritë të mirë, dhe trego gjithë kodin me anën e bardhë rreth tij.",
+    "others": "Kjo pamje ka më shumë se një kod. Ky është më i madhi.",
+    "picture": "Pamja që dhe",
+    "clean": "Krijo një kod të pastër e të drejtpërdrejtë",
+    "cleanHint": "Ka të njëjtën përmbajtje, me të zezë mbi të bardhë, në një madhësi që kalon.",
+    "notText": "Ky kod përmban të dhëna që nuk janë tekst, prandaj kjo faqe nuk mund t'i kopjojë në një kod të ri."
+  },
+  "sheet": {
+    "title": "Fletë prove QR",
+    "scale": "Printo në 100 për qind, ose \"madhësia reale\". Mos e përshtat me faqen.",
+    "ruler": "Mate këtë vijë. Duhet të jetë 5 cm e gjatë.",
+    "scan": "Skanoje kodin me dy telefona të ndryshëm nga {distance} cm.",
+    "compare": "Sigurohu që secili telefon tregon përmbajtjen më poshtë."
+  }
+}
