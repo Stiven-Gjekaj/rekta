@@ -86,3 +86,8 @@ test("the largest code in the picture is the one to check", async () => {
   assert.equal(cut.text, "large");
   assert.equal(cut.others, 1);
 });
+
+test("a picture with one pixel for each square opens also", async () => {
+  const tiny = drawPixels({ squares: makeSquares(TEXT, false), color: "#000000", logo: null }, 1);
+  assert.equal((await openPicture(tiny)).text, TEXT);
+});

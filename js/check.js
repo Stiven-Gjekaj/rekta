@@ -8,9 +8,26 @@ import { cutOut, see } from "./view.js";
 // Below this difference between dark and light, the ink is the problem.
 const PALE = 120;
 
+// Make each pixel larger. The reader does not see squares of one pixel.
+function enlarge({ width, height, data }, times) {
+  const from = new Uint32Array(Uint8ClampedArray.from(data).buffer);
+  const to = new Uint32Array(from.length * times * times);
+  for (let i = 0; i < to.length; i += 1) {
+    const x = i % (width * times);
+    const y = (i - x) / (width * times);
+    to[i] = from[Math.floor(y / times) * width + Math.floor(x / times)];
+  }
+  return { width: width * times, height: height * times, data: new Uint8ClampedArray(to.buffer) };
+}
+
 // Find the codes in a color picture and prepare the largest one.
-export async function openPicture(picture) {
-  const codes = await findCodes(picture);
+export async function openPicture(original) {
+  let picture = original;
+  let codes = await findCodes(picture);
+  if (!codes.length && Math.max(picture.width, picture.height) <= 400) {
+    picture = enlarge(original, 4);
+    codes = await findCodes(picture);
+  }
   if (!codes.length) return null;
   const cuts = codes.map((code) => ({ ...cutOut(picture, code), code }));
   const cut = cuts.reduce((largest, next) => (next.side > largest.side ? next : largest));
@@ -36,8 +53,6 @@ export async function runTests(cut, sizeMm, distanceMm) {
   return results;
 }
 
-const allPass = (results) => results.every(({ passed }) => passed);
-
 async function passesAll(cut, sizeMm, distanceMm) {
   const scene = makeScene(cut, sizeMm, distanceMm);
   for (const { passes } of tests) if (!(await passes(scene))) return false;
@@ -60,18 +75,21 @@ export async function findSize(cut, distanceMm, fromMm = 10) {
   return candidate;
 }
 
-// The reasons are "size", "inverted", "contrast", and "damage".
-function findReason(cut, betterSize) {
-  if (cut.inverted) return "inverted";
-  if (contrast(cut.image) < PALE) return "contrast";
-  return betterSize ? "size" : "damage";
-}
-
+// `reason` is "inverted", "contrast", "size", or "damage". `safeSize` is the
+// smallest size that passed. `betterSize` is a larger size that corrects the
+// code. They are null if there is no such size.
 export async function check(cut, sizeMm, distanceMm) {
   const results = await runTests(cut, sizeMm, distanceMm);
-  const passed = allPass(results);
-  const safeSize = await findSize(cut, distanceMm);
-  if (passed) return { passed, results, safeSize, betterSize: null, reason: null };
-  const betterSize = safeSize && (safeSize > sizeMm ? safeSize : await findSize(cut, distanceMm, sizeMm + 1));
-  return { passed, results, safeSize, betterSize, reason: findReason(cut, betterSize) };
+  const passed = results.every((result) => result.passed);
+  const report = { passed, results, safeSize: null, betterSize: null, reason: null };
+  if (!passed) {
+    // A larger size is not the correct answer to these two faults.
+    if (cut.inverted) return { ...report, reason: "inverted" };
+    if (contrast(cut.image) < PALE) return { ...report, reason: "contrast" };
+  }
+  report.safeSize = await findSize(cut, distanceMm);
+  if (passed) return report;
+  report.betterSize = report.safeSize > sizeMm ? report.safeSize : await findSize(cut, distanceMm, sizeMm + 1);
+  report.reason = report.betterSize ? "size" : "damage";
+  return report;
 }
