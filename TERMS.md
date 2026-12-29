@@ -14,7 +14,8 @@ If you do not agree, do not use the Software.
 The Software is licensed under the GNU General Public License, version 3, in the
 [LICENSE](LICENSE) file.
 If anything here conflicts with the LICENSE file, the LICENSE file governs.
-The libraries in `js/vendor/` keep their own licences.
+The libraries in `js/vendor/` and the typeface in `css/vendor/` keep their own
+licences.
 The codes that you make are yours.
 
 ## 2. No warranty
