@@ -47,9 +47,14 @@ const makeScene = (cut, sizeMm, distanceMm) => ({
 });
 
 export async function runTests(cut, sizeMm, distanceMm) {
-  const scene = makeScene(cut, sizeMm, distanceMm);
+  const { reads, ...scene } = makeScene(cut, sizeMm, distanceMm);
   const results = [];
-  for (const { id, passes } of tests) results.push({ id, passed: await passes(scene) });
+  for (const { id, passes } of tests) {
+    // Keep the last picture that the test made, so that the page can show it.
+    let picture = scene.view;
+    const look = (image) => reads((picture = image));
+    results.push({ id, passed: await passes({ ...scene, reads: look }), picture });
+  }
   return results;
 }
 

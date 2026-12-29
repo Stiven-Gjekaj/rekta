@@ -15,7 +15,8 @@ const failed = ({ results }) => results.filter(({ passed }) => !passed).map(({ i
 
 test("a good code passes each test", async () => {
   const result = await check(await openPicture(picture()), 30, 300);
-  assert.deepEqual(result.results, tests.map(({ id }) => ({ id, passed: true })));
+  assert.deepEqual(result.results.map(({ id, passed }) => [id, passed]), tests.map(({ id }) => [id, true]));
+  for (const { picture } of result.results) assert.equal(picture.gray.length, picture.width * picture.height);
   assert.equal(result.passed, true);
   assert.equal(result.reason, null);
   assert.ok(result.safeSize <= 30);
