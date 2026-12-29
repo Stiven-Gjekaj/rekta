@@ -28,5 +28,8 @@ A page that makes QR codes and checks them before a person prints them.
   code.
 - **Who controls the code**: direct, through a company, or unknown.
 - **SVG, PNG, and a test sheet** at the real size.
+- **The look of a road sign**: a straight road for a direct code, and a detour for
+  a code that goes through a company.
+- **The picture of each test**, with its result.
 - **Use with no internet** after the first load.
 - **English and Albanian.**
