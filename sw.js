@@ -5,6 +5,7 @@ const CACHE = "rekta-1";
 const FILES = [
   "./",
   "css/style.css",
+  "css/vendor/overpass/overpass-latin-wght-normal.woff2",
   "data/companies.json",
   "icon.svg",
   "js/app.js",

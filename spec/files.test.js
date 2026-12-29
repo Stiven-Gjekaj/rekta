@@ -12,7 +12,7 @@ const files = ["css", "data", "js", "lang", "tests"]
       .filter((entry) => entry.isFile())
       .map((entry) => `${entry.parentPath}/${entry.name}`.slice(root.pathname.length).replaceAll("//", "/")),
   )
-  .filter((name) => /\.(js|json|css|wasm)$/.test(name))
+  .filter((name) => /\.(js|json|css|wasm|woff2)$/.test(name))
   .concat("icon.svg")
   .sort();
 
