@@ -65,7 +65,7 @@
     "copy": "Kopjo tekstin",
     "copied": "U kopjua",
     "opens": "Hap këtë faqe: {host}",
-    "tests": "Testet e printimit",
+    "tests": "Çfarë sheh telefoni në çdo test",
     "pass": "Kaloi",
     "fail": "Nuk kaloi"
   },
@@ -148,6 +148,7 @@
     "others": "Kjo pamje ka më shumë se një kod. Ky është më i madhi.",
     "picture": "Pamja që dhe",
     "clean": "Krijo një kod të pastër e të drejtpërdrejtë",
+    "empty": "Rezultati i pamjes sate shfaqet këtu.",
     "cleanHint": "Ka të njëjtën përmbajtje, me të zezë mbi të bardhë, në një madhësi që kalon.",
     "notText": "Ky kod përmban të dhëna që nuk janë tekst, prandaj kjo faqe nuk mund t'i kopjojë në një kod të ri."
   },

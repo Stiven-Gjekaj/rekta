@@ -1,36 +1,42 @@
+@font-face {
+  font-family: Overpass;
+  src: url("vendor/overpass/overpass-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* The colors of road signs: green for the road, orange for a detour, red for a
+   stop. Overpass comes from the letters of road signs also. */
 :root {
-  --paper: #ffffff;
-  --panel: #f0f2f7;
-  --ink: #121a2f;
-  --soft: #4d5872;
-  --line: #c2c9d9;
-  --mark: #1f3fd6;
-  --on-mark: #ffffff;
-  --pass: #0b6b3a;
-  --fail: #b3201b;
-  font: 1.0625rem/1.5 system-ui, sans-serif;
+  --sign: #00653b;
+  --detour: #ff9417;
+  --stop: #b3161f;
+  --ground: #ffffff;
+  --shade: #edf0ee;
+  --ink: #15191a;
+  --soft: #4c5654;
+  --edge: #15191a;
+  --go: #00653b;
+  --bad: #b3161f;
+  font: 1.0625rem/1.5 Overpass, system-ui, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #10162a;
-    --panel: #1a2340;
-    --ink: #f1f3fa;
-    --soft: #aab4cf;
-    --line: #43507a;
-    --mark: #8fa5ff;
-    --on-mark: #10162a;
-    --pass: #57d08d;
-    --fail: #ff8a80;
+    --sign: #00573a;
+    --ground: #191c1d;
+    --shade: #25292a;
+    --ink: #f3f5f4;
+    --soft: #b0bab7;
+    --edge: #7e8a87;
+    --go: #5bd199;
+    --bad: #ff8d85;
   }
 }
 
 * {
   box-sizing: border-box;
-}
-
-[hidden] {
-  display: none !important;
+  min-width: 0;
 }
 
 body {
@@ -38,44 +44,75 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: var(--paper);
+  background: var(--ground);
   color: var(--ink);
 }
 
-header,
+.bar,
+#sign,
 main,
 footer {
   width: 100%;
-  max-width: 68rem;
+  max-width: 80rem;
   margin: 0 auto;
-  padding: 0 max(1rem, env(safe-area-inset-right)) 0 max(1rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+  padding-left: max(1.25rem, env(safe-area-inset-left));
 }
 
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+p {
+  max-width: 38rem;
+  text-wrap: pretty;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h3,
+legend {
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* The sign at the top. */
 header {
+  --focus: #ffffff;
+  background: var(--sign);
+  color: #ffffff;
+}
+
+.bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1.5rem;
-  padding-top: 0.75rem;
-  padding-bottom: 0.75rem;
+  padding-top: 1rem;
 }
 
-#language {
-  margin-left: auto;
-}
-
-/* The brand stands on a measuring line, as each code does. */
 .brand {
-  padding: 0 0.1rem 0.25rem;
-  background:
-    linear-gradient(var(--mark) 0 0) left bottom / 3px 0.65rem,
-    linear-gradient(var(--mark) 0 0) right bottom / 3px 0.65rem,
-    linear-gradient(var(--mark) 0 0) center bottom 0.25rem / 100% 3px;
-  background-repeat: no-repeat;
-  color: var(--ink);
-  font-size: 1.5rem;
-  font-weight: 800;
-  line-height: 1.3;
+  color: inherit;
+  font-size: 1.9rem;
+  font-weight: 900;
+  line-height: 1.4;
   letter-spacing: -0.03em;
   text-decoration: none;
 }
@@ -89,65 +126,149 @@ nav a {
   display: flex;
   align-items: center;
   min-height: 2.75rem;
-  padding: 0.25rem 0.8rem;
-  border-radius: 0.5rem;
-  color: var(--ink);
-  font-weight: 600;
+  padding: 0.3rem 0.9rem 0.1rem;
+  border-radius: 0.4rem;
+  color: inherit;
+  font-weight: 700;
   text-decoration: none;
 }
 
-nav a[aria-current] {
-  background: var(--panel);
-  color: var(--mark);
+nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
 }
 
-@media (max-width: 30rem) {
+nav a[aria-current] {
+  background: #ffffff;
+  color: #00573a;
+}
+
+#language {
+  margin-left: auto;
+}
+
+#language select {
+  border-color: #ffffff;
+  background: transparent;
+  color: inherit;
+}
+
+#language option {
+  background: #ffffff;
+  color: #15191a;
+}
+
+#sign {
+  display: grid;
+  gap: 1.5rem 4rem;
+  align-items: center;
+  padding-top: 1.75rem;
+  padding-bottom: 2.25rem;
+}
+
+.lead {
+  margin-top: 1rem;
+  max-width: 32rem;
+  font-size: 1.2rem;
+}
+
+.road {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.road path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 16;
+}
+
+.road text {
+  fill: currentColor;
+}
+
+#sign .road {
+  max-width: 34rem;
+}
+
+#sign .straight {
+  stroke-width: 26;
+}
+
+#sign .detour {
+  stroke: var(--detour);
+  stroke-width: 14;
+  stroke-dasharray: 26 12;
+}
+
+.road .tip {
+  fill: currentColor;
+  stroke: none;
+}
+
+.stop {
+  fill: var(--detour);
+  stroke: #15191a;
+  stroke-width: 3;
+}
+
+.on-stop text {
+  fill: #15191a;
+}
+
+@media (min-width: 52rem) {
+  #sign {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+
+@media (max-width: 34rem) {
   nav {
     order: 1;
     width: 100%;
+  }
+
+  #sign {
+    padding-top: 1.5rem;
   }
 }
 
 main {
   flex: 1;
+  padding-top: 2.5rem;
+}
+
+.bench {
+  display: grid;
+  gap: 3rem;
+  align-items: start;
+}
+
+@media (min-width: 62rem) {
+  .bench {
+    grid-template-columns: 22rem minmax(0, 1fr);
+    gap: 4rem;
+  }
+}
+
+/* Keep the form near the result, if the full form fits. */
+@media (min-width: 62rem) and (min-height: 52rem) {
+  .bench > :first-child {
+    position: sticky;
+    top: 1.5rem;
+  }
 }
 
 footer {
-  margin-top: 3rem;
-  padding-top: 1rem;
-  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
-  border-top: 1px solid var(--line);
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  padding-bottom: max(2rem, env(safe-area-inset-bottom));
   color: var(--soft);
-  font-size: 0.95rem;
-}
-
-h1 {
-  margin: 1.25rem 0 0.25rem;
-  font-size: clamp(1.8rem, 5vw, 2.6rem);
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-}
-
-h2 {
-  margin: 0 0 0.5rem;
-  font-size: 1.3rem;
-  line-height: 1.25;
-}
-
-h3 {
-  margin: 0 0 0.4rem;
-  font-size: 1.05rem;
-}
-
-p {
-  margin: 0 0 0.75rem;
-  max-width: 40rem;
-  text-wrap: pretty;
-}
-
-.lead {
-  margin-bottom: 1.5rem;
-  color: var(--soft);
+  font-size: 1rem;
 }
 
 .soft,
@@ -156,13 +277,13 @@ small {
 }
 
 small {
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 400;
 }
 
 .problem {
-  color: var(--fail);
-  font-weight: 600;
+  color: var(--bad);
+  font-weight: 700;
 }
 
 .problem:empty {
@@ -177,49 +298,38 @@ h1:focus,
 :focus-visible,
 .types input:focus-visible + span,
 .button:focus-within {
-  outline: 3px solid var(--mark);
-  outline-offset: 2px;
-}
-
-.bench {
-  display: grid;
-  gap: 2rem;
-  align-items: start;
-}
-
-@media (min-width: 56rem) {
-  .bench {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: 3rem;
-  }
+  outline: 3px solid var(--focus, var(--go));
+  outline-offset: 3px;
 }
 
 /* The form. */
 fieldset {
-  min-width: 0;
-  margin: 0 0 1.5rem;
+  margin: 0;
   padding: 0;
   border: 0;
 }
 
 legend {
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.8rem;
   padding: 0;
-  font-weight: 700;
 }
 
+form,
 .fields {
   display: grid;
-  gap: 1rem;
-  margin-bottom: 2rem;
+  gap: 1.1rem;
+}
+
+.bench > form {
+  gap: 2.25rem;
 }
 
 .field {
   display: grid;
-  gap: 0.3rem;
+  gap: 0.35rem;
   align-content: end;
-  min-width: 0;
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 .pair {
@@ -234,12 +344,12 @@ select,
 textarea,
 button,
 .button {
-  min-height: 2.9rem;
+  min-height: 3rem;
   max-width: 100%;
-  padding: 0.5rem 0.75rem;
-  border: 1.5px solid var(--line);
-  border-radius: 0.5rem;
-  background: var(--paper);
+  padding: 0.6rem 0.8rem 0.45rem;
+  border: 2px solid var(--edge);
+  border-radius: 0.4rem;
+  background: var(--ground);
   color: var(--ink);
   font: inherit;
 }
@@ -251,17 +361,29 @@ button,
   font-weight: 400;
 }
 
-input:user-invalid {
-  border-color: var(--fail);
-}
-
 textarea {
   resize: vertical;
 }
 
+input[type="file"] {
+  padding: 0.45rem;
+  border-style: dashed;
+}
+
+input::file-selector-button {
+  margin-right: 0.7rem;
+  padding: 0.4rem 0.7rem 0.25rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: var(--ink);
+  color: var(--ground);
+  font: inherit;
+  font-weight: 700;
+}
+
 input[type="range"] {
   padding: 0;
-  accent-color: var(--mark);
+  accent-color: var(--go);
 }
 
 input[type="color"] {
@@ -278,41 +400,61 @@ input[type="color"] {
 }
 
 .tick input {
-  width: 1.3rem;
-  min-height: 1.3rem;
+  width: 1.4rem;
+  min-height: 1.4rem;
   margin: 0;
-  accent-color: var(--mark);
+  accent-color: var(--go);
 }
 
 button,
 .button {
   display: inline-block;
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 1.3;
   text-align: center;
   cursor: pointer;
   touch-action: manipulation;
 }
 
+.button {
+  display: grid;
+  place-content: center;
+}
+
+button:hover:not(:disabled),
+.button:hover {
+  background: var(--ink);
+  color: var(--ground);
+}
+
 button:disabled {
-  opacity: 0.55;
+  opacity: 0.5;
   cursor: default;
 }
 
-.action {
-  border-color: var(--mark);
-  background: var(--mark);
-  color: var(--on-mark);
+.fields > .action {
+  border-color: var(--sign);
+  background: var(--sign);
+  color: #ffffff;
 }
 
 .small {
-  min-height: 2.5rem;
-  padding: 0.3rem 0.75rem;
+  min-height: 2.75rem;
+}
+
+/* One frame with four parts. */
+.types > legend {
+  float: left;
+  width: 100%;
 }
 
 .types {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.4rem;
+  grid-template-columns: repeat(4, auto);
+}
+
+.types > legend {
+  grid-column: 1 / -1;
 }
 
 .types label {
@@ -332,75 +474,107 @@ button:disabled {
 .types span {
   display: grid;
   place-items: center;
-  min-height: 2.9rem;
-  padding: 0.25rem;
-  border: 1.5px solid var(--line);
-  border-radius: 0.5rem;
-  font-weight: 600;
+  min-height: 3rem;
+  margin-right: -2px;
+  padding: 0.3rem 0.3rem 0.1rem;
+  border: 2px solid var(--edge);
+  font-weight: 700;
+}
+
+.types label:first-of-type span {
+  border-radius: 0.4rem 0 0 0.4rem;
+}
+
+.types label:last-of-type span {
+  margin-right: 0;
+  border-radius: 0 0.4rem 0.4rem 0;
 }
 
 .types input:checked + span {
-  border-color: var(--mark);
-  background: var(--mark);
-  color: var(--on-mark);
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.types input:focus-visible + span {
+  z-index: 1;
 }
 
 .swatches {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.6rem;
 }
 
 .swatch {
-  width: 2.9rem;
+  width: 3rem;
   padding: 0;
-  border: 1.5px solid var(--line);
 }
 
 .swatch[aria-pressed="true"] {
-  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4.5px var(--mark);
+  box-shadow: 0 0 0 3px var(--ground), 0 0 0 6px var(--ink);
 }
 
 /* The result. */
 .output {
   display: grid;
-  gap: 1.75rem;
-  min-width: 0;
+  gap: 2.75rem;
 }
 
 .output > section {
-  min-width: 0;
+  display: grid;
+  gap: 0.9rem;
+  justify-items: start;
 }
 
 .blank {
+  --cut: var(--ink);
+  --paper: var(--shade);
   display: grid;
   place-items: center;
   gap: 1rem;
-  min-height: 16rem;
-  padding: 1.5rem;
-  border: 2px dashed var(--line);
-  border-radius: 0.75rem;
+  min-height: 22rem;
+  padding: 2rem;
+  font-size: 1.2rem;
   text-align: center;
 }
 
-.blank p {
-  margin: 0;
+.top {
+  display: grid;
+  gap: 1.25rem;
 }
 
-/* The code stands on white paper with crop marks, also in the dark. */
-.proof {
-  --cut: #121a2f;
-  width: min(100%, 22rem);
-  margin: 0 auto;
-  padding: 1.5rem 1.5rem 1rem;
+@media (min-width: 40rem) {
+  .top {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* The marks that show a printer where to cut. */
+.proof,
+.blank {
   background:
-    linear-gradient(var(--cut) 0 0) 1.5rem 0 / 1px 0.9rem,
-    linear-gradient(var(--cut) 0 0) 0 1.5rem / 0.9rem 1px,
-    linear-gradient(var(--cut) 0 0) right 1.5rem top 0 / 1px 0.9rem,
-    linear-gradient(var(--cut) 0 0) right 0 top 1.5rem / 0.9rem 1px,
-    #ffffff;
+    linear-gradient(var(--cut) 0 0) left 1.5rem top 0 / 2px 0.9rem,
+    linear-gradient(var(--cut) 0 0) left 0 top 1.5rem / 0.9rem 2px,
+    linear-gradient(var(--cut) 0 0) right 1.5rem top 0 / 2px 0.9rem,
+    linear-gradient(var(--cut) 0 0) right 0 top 1.5rem / 0.9rem 2px,
+    linear-gradient(var(--cut) 0 0) left 1.5rem bottom 0 / 2px 0.9rem,
+    linear-gradient(var(--cut) 0 0) left 0 bottom 1.5rem / 0.9rem 2px,
+    linear-gradient(var(--cut) 0 0) right 1.5rem bottom 0 / 2px 0.9rem,
+    linear-gradient(var(--cut) 0 0) right 0 bottom 1.5rem / 0.9rem 2px,
+    var(--paper);
   background-repeat: no-repeat;
-  color: #121a2f;
+}
+
+/* The code stands on white paper, also in the dark. */
+.proof {
+  --cut: #15191a;
+  --paper: #ffffff;
+  display: grid;
+  align-content: center;
+  width: 100%;
+  margin: 0;
+  padding: 1.5rem 1.5rem 1.2rem;
+  color: #15191a;
 }
 
 .proof img {
@@ -411,11 +585,10 @@ button:disabled {
 
 .measure {
   margin: 0 auto;
-  border: solid #1f3fd6;
+  border: solid currentColor;
   border-width: 0 2px;
-  background: linear-gradient(#1f3fd6 0 0) center / 100% 2px no-repeat;
-  font-size: 0.95rem;
-  font-weight: 700;
+  background: linear-gradient(currentColor 0 0) center / 100% 2px no-repeat;
+  font-weight: 800;
   line-height: 1.4;
   text-align: center;
 }
@@ -425,103 +598,206 @@ button:disabled {
   background: #ffffff;
 }
 
+/* The result is a road sign with a white line inside its edge. */
 .verdict {
-  padding: 1.1rem 1.25rem;
-  border-radius: 0.75rem;
-  background: var(--panel);
+  --focus: #ffffff;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 0.9rem;
+  padding: 2rem;
+  border-radius: 1rem;
+  outline: 3px solid #ffffff;
+  outline-offset: -0.7rem;
+  background: var(--soft);
+  color: #ffffff;
 }
 
-.verdict.pass h2 {
-  color: var(--pass);
+.verdict:focus,
+.verdict:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: -0.7rem;
 }
 
-.verdict.fail h2 {
-  color: var(--fail);
+.output > .verdict {
+  gap: 0.9rem;
+}
+
+.verdict.pass {
+  background: var(--sign);
+}
+
+.verdict.fail {
+  background: var(--stop);
 }
 
 .verdict .action {
-  margin-bottom: 0.75rem;
+  margin-top: 0.4rem;
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #15191a;
 }
 
+/* The picture that the phone sees in each test. */
 .tests {
   display: grid;
-  gap: 0.75rem;
-  margin: 1rem 0 0;
-  padding: 1rem 0 0;
-  border-top: 1px solid var(--line);
+  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+  gap: 1.5rem 1.25rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
 
 .tests li {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0 1rem;
+  align-content: start;
+  gap: 0.1rem;
+}
+
+.tests canvas {
+  width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: 0.6rem;
+  border: 5px solid var(--go);
+  border-radius: 0.6rem;
+  background: #ffffff;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.tests .fail canvas {
+  border-color: var(--bad);
+}
+
+.tests strong {
+  font-size: 1.15rem;
 }
 
 .tests .soft {
-  grid-column: 1 / -1;
-  font-size: 0.95rem;
+  font-size: 1rem;
+  line-height: 1.35;
 }
 
 .mark {
-  font-weight: 700;
-}
-
-li.pass .mark {
-  color: var(--pass);
+  color: var(--go);
+  font-weight: 800;
 }
 
 li.fail .mark {
-  color: var(--fail);
+  color: var(--bad);
+}
+
+/* Who controls the code. Only a company makes the road turn. */
+.output > .who {
+  justify-items: stretch;
+  padding: 1.75rem;
+  border: 3px solid var(--edge);
+  border-radius: 1rem;
+}
+
+.who.company {
+  --ink: #15191a;
+  --focus: #15191a;
+  border-color: #15191a;
+  background: var(--detour);
+  color: #15191a;
+}
+
+.who.unknown {
+  border-style: dashed;
 }
 
 .who .answer {
-  margin-bottom: 0.25rem;
-  font-size: 1.3rem;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
   font-weight: 800;
-  line-height: 1.25;
+  line-height: 1.05;
 }
 
-.who.company .answer {
-  color: var(--fail);
+.who.direct .road {
+  color: var(--go);
 }
 
 .who p {
   overflow-wrap: anywhere;
 }
 
-.who form {
-  display: grid;
-  gap: 0.75rem;
-  margin-top: 1rem;
+.route {
+  padding: 0.4rem 0;
 }
 
-.who form p {
-  margin: 0;
+.road .lost {
+  stroke-dasharray: 6 26;
+}
+
+.road .dot {
+  fill: var(--detour);
+  stroke: currentColor;
+  stroke-width: 9;
+}
+
+.stops {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.stops :last-child {
+  text-align: right;
+}
+
+.who form {
+  margin-top: 0.5rem;
+}
+
+.who.company input {
+  border-color: #15191a;
+  background: #ffffff;
+}
+
+.who .action {
+  justify-self: start;
+  border-color: #15191a;
+  background: #15191a;
+  color: #ffffff;
+}
+
+.who.company .problem {
+  color: #15191a;
 }
 
 pre {
+  width: 100%;
   max-height: 16rem;
-  margin: 0 0 0.75rem;
-  padding: 0.75rem 1rem;
+  margin: 0;
+  padding: 1rem 1.2rem;
   overflow: auto;
-  border-radius: 0.5rem;
-  background: var(--panel);
-  font: 0.95rem/1.5 ui-monospace, monospace;
+  border-radius: 0.4rem;
+  background: var(--shade);
+  font: 1rem/1.5 ui-monospace, monospace;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
 
 .saves {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
-  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0.75rem;
+  width: 100%;
 }
 
 .saves button {
   display: grid;
-  gap: 0.1rem;
-  padding: 0.7rem 0.5rem;
+  padding: 0.95rem 1rem 0.75rem;
+  text-align: left;
+}
+
+.saves button:hover:not(:disabled) small {
+  color: inherit;
 }
 
 video,
@@ -529,13 +805,16 @@ video,
   display: block;
   max-width: 100%;
   max-height: 22rem;
-  margin-bottom: 0.75rem;
-  border-radius: 0.5rem;
+  border-radius: 0.4rem;
 }
 
 video {
   width: 100%;
   background: #000000;
+}
+
+.fields > div:empty {
+  display: none;
 }
 
 .only-read {

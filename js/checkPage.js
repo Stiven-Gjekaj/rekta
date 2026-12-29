@@ -84,7 +84,7 @@ export function drawCheck({ request, companies, t, lang, makeCode }) {
       "div",
       {},
       h("button", { type: "button", class: "action", onclick: () => make(text) }, t("check.clean")),
-      h("p", { class: "soft" }, t("check.cleanHint")),
+      h("p", {}, t("check.cleanHint")),
     );
     const parts = [
       h(
@@ -94,8 +94,8 @@ export function drawCheck({ request, companies, t, lang, makeCode }) {
         h("p", {}, t(result.passed ? "result.paper" : `reasons.${result.reason}`)),
         result.safeSize ? h("p", {}, t("result.size", values)) : null,
         cut.isText ? (isDirect ? button : null) : h("p", {}, t("check.notText")),
-        testList(result, request, t, lang),
       ),
+      testList(result, request, t, lang),
       whoBox(text, companies, t, t("check.clean"), make),
       contentBox(text, t),
       h("section", {}, h("h3", {}, t("check.picture")), cut.others ? h("p", {}, t("check.others")) : null, drawn(request.picture)),
@@ -106,11 +106,10 @@ export function drawCheck({ request, companies, t, lang, makeCode }) {
   async function useCamera() {
     if (stopCamera) return closeCamera();
     clear();
-    output.replaceChildren();
+    say("check.looking");
     const video = h("video", { playsinline: true, muted: true });
     video.muted = true;
     live.replaceChildren(
-      h("p", { role: "status" }, t("check.looking")),
       video,
       h("button", { type: "button", onclick: closeCamera }, t("check.stop")),
     );
@@ -161,10 +160,11 @@ export function drawCheck({ request, companies, t, lang, makeCode }) {
   });
 
   if (request.picture) openPixels(request.picture);
+  else say("check.empty");
   return {
+    title: t("check.title"),
+    lead: t("check.lead"),
     nodes: [
-      h("h1", { tabindex: "-1" }, t("check.title")),
-      h("p", { class: "lead" }, t("check.lead")),
       h(
         "div",
         { class: "bench" },

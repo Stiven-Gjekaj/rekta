@@ -3,6 +3,7 @@ import { drawCheck, newRequest } from "./checkPage.js";
 import { h } from "./dom.js";
 import { chooseLanguage, loadTranslator } from "./i18n.js";
 import { drawMake, newDesign } from "./makePage.js";
+import { bigSign } from "./route.js";
 
 // The data of both pages stays here, in the memory of the tab. The page does
 // not save it, and it never puts it into the address.
@@ -26,12 +27,16 @@ function draw(focus = "h1") {
     name === "check"
       ? drawCheck({ request, companies, t, lang, makeCode })
       : drawMake({ design, companies, t, lang, redraw: draw, reveal: focus === null });
+  document.querySelector("#sign").replaceChildren(
+    h("div", {}, h("h1", { tabindex: "-1" }, page.title), h("p", { class: "lead" }, page.lead)),
+    bigSign(t),
+  );
   main.replaceChildren(...page.nodes);
   for (const link of document.querySelectorAll("nav a")) {
     if (link.hash === `#${name}`) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
-  if (focus) main.querySelector(focus)?.focus({ preventScroll: true });
+  if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
 }
 
 // Check sends its content to the other page as a new, plain code.

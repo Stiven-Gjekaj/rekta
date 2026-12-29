@@ -55,8 +55,7 @@ export function drawMake({ design, companies, t, lang, redraw, reveal }) {
     const full = { ...design, text, squares: makeSquares(text, Boolean(design.logo)) };
     const verdict = h("section", { class: "verdict", role: "status", tabindex: "-1" }, h("p", {}, t("result.wait")));
     output.replaceChildren(
-      full.squares ? preview(full, t, lang) : "",
-      verdict,
+      h("div", { class: "top" }, full.squares ? preview(full, t, lang) : null, verdict),
       whoBox(text, companies, t, t("check.clean"), (address) => {
         design.type = "link";
         design.fields.link.address = address;
@@ -77,6 +76,7 @@ export function drawMake({ design, companies, t, lang, redraw, reveal }) {
     if (mine !== turn) return;
     verdict.classList.add(result.passed ? "pass" : "fail");
     verdict.replaceChildren(...drawVerdict(full, result, fix));
+    if (result.results.length) output.firstChild.after(testList(result, full, t, lang));
   }
 
   function drawVerdict(full, result, fix) {
@@ -86,7 +86,6 @@ export function drawMake({ design, companies, t, lang, redraw, reveal }) {
         h("h2", {}, t("result.passed")),
         h("p", {}, t("result.paper")),
         result.safeSize ? h("p", {}, t("result.size", values)) : null,
-        testList(result, full, t, lang),
       ].filter(Boolean);
     }
     const names = { color: "contrast", logo: "logo", size: "size" };
@@ -95,7 +94,6 @@ export function drawMake({ design, companies, t, lang, redraw, reveal }) {
       h("h2", {}, t("result.failed")),
       ...reasons.map((reason) => h("p", {}, t(`reasons.${reason}`))),
       fix ? h("button", { type: "button", class: "action", onclick: () => apply(fix) }, fixText(fix)) : null,
-      result.results.length ? testList(result, full, t, lang) : null,
     ].filter(Boolean);
   }
 
@@ -113,9 +111,9 @@ export function drawMake({ design, companies, t, lang, redraw, reveal }) {
 
   update(0);
   return {
+    title: t("make.title"),
+    lead: t("make.lead"),
     nodes: [
-      h("h1", { tabindex: "-1" }, t("make.title")),
-      h("p", { class: "lead" }, t("make.lead")),
       h(
         "div",
         { class: "bench" },

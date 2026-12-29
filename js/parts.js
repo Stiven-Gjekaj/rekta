@@ -2,6 +2,9 @@
 import { whoControls } from "./control.js";
 import { encode, findProblem, showHidden } from "./content.js";
 import { h } from "./dom.js";
+import { drawPicture } from "./picture.js";
+import { toRgba } from "./pixels.js";
+import { road } from "./route.js";
 import { cm } from "./save.js";
 
 export function field(label, input, hint) {
@@ -37,21 +40,24 @@ export function sizeFields(target, t, change) {
   );
 }
 
+// Each test shows the picture that the reader got. A person sees the problem.
 export function testList({ results }, { sizeMm, distanceMm }, t, lang) {
   const values = { size: cm(sizeMm, lang), distance: cm(distanceMm, lang) };
-  return h(
+  const list = h(
     "ul",
     { class: "tests" },
-    results.map(({ id, passed }) =>
+    results.map(({ id, passed, picture }) =>
       h(
         "li",
         { class: passed ? "pass" : "fail" },
+        drawPicture(toRgba(picture)),
         h("strong", {}, t(`tests.${id}.title`)),
         h("span", { class: "mark" }, t(passed ? "result.pass" : "result.fail")),
         h("span", { class: "soft" }, t(`tests.${id}.what`, values)),
       ),
     ),
   );
+  return h("section", {}, h("h3", {}, t("result.tests")), list);
 }
 
 export function contentBox(text, t) {
@@ -76,7 +82,8 @@ export function whoBox(text, companies, t, button, useFinal) {
     { class: `who ${who.kind}` },
     h("h3", {}, t("who.title")),
     h("p", { class: "answer" }, t(`who.${who.kind}`, values)),
-    who.host ? h("p", {}, t("result.opens", { host: who.host })) : null,
+    road(who, t),
+    who.host && who.kind !== "direct" ? h("p", {}, t("result.opens", { host: who.host })) : null,
     h("p", {}, t(`who.${key}`, values)),
     who.kind !== "direct" ? finalForm(companies, t, button, useFinal) : null,
   );

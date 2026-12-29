@@ -1,6 +1,6 @@
 // Keep all files of the page in the browser, so that the page operates with no
 // internet. The page asks the network first, so an update arrives immediately.
-const CACHE = "rekta-1";
+const CACHE = "rekta-2";
 
 const FILES = [
   "./",

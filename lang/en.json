@@ -65,7 +65,7 @@
     "copy": "Copy the text",
     "copied": "Copied",
     "opens": "It opens this site: {host}",
-    "tests": "Print tests",
+    "tests": "What a phone sees in each test",
     "pass": "Passed",
     "fail": "Did not pass"
   },
@@ -148,6 +148,7 @@
     "others": "This picture has more than one code. This is the largest one.",
     "picture": "The picture that you gave",
     "clean": "Make a clean, direct code",
+    "empty": "The result of your picture appears here.",
     "cleanHint": "It has the same content, in black on white, at a size that passes.",
     "notText": "This code contains data that is not text, so this page cannot copy it into a new code."
   },
