@@ -1,0 +1,11 @@
+{
+  "name": "rekta",
+  "private": true,
+  "description": "Make a QR code with no company in the middle, and check it before you print it.",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080 --bind 127.0.0.1",
+    "test": "node --test"
+  }
+}
