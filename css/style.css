@@ -101,6 +101,13 @@ nav a[aria-current] {
   color: var(--mark);
 }
 
+@media (max-width: 30rem) {
+  nav {
+    order: 1;
+    width: 100%;
+  }
+}
+
 main {
   flex: 1;
 }
@@ -135,6 +142,7 @@ h3 {
 p {
   margin: 0 0 0.75rem;
   max-width: 40rem;
+  text-wrap: pretty;
 }
 
 .lead {
