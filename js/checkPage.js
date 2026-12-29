@@ -38,8 +38,17 @@ export function drawCheck({ request, companies, t, lang, makeCode }) {
     else output.replaceChildren(h("div", { class: "blank" }, drawn(pixels), h("p", { class: "problem" }, t("check.noCode"))));
   }
 
-  async function open(file) {
+  // Forget the last picture, so that its result does not come back.
+  function clear() {
+    turn += 1;
+    clearTimeout(timer);
     closeCamera();
+    cut = null;
+    request.picture = null;
+  }
+
+  async function open(file) {
+    clear();
     let pixels;
     try {
       pixels = await openFile(file);
@@ -65,7 +74,7 @@ export function drawCheck({ request, companies, t, lang, makeCode }) {
     const { text } = cut;
     const result = await check(cut, sizeMm, distanceMm);
     if (mine !== turn) return;
-    const isCompany = whoControls(text, companies).kind === "company";
+    const isDirect = whoControls(text, companies).kind === "direct";
     // The new code is black on white, so a size that passed here is enough
     // for it also. The other page checks it again.
     const make = (content) =>
@@ -84,7 +93,7 @@ export function drawCheck({ request, companies, t, lang, makeCode }) {
         h("h2", {}, t(result.passed ? "result.passed" : "result.failed")),
         h("p", {}, t(result.passed ? "result.paper" : `reasons.${result.reason}`)),
         result.safeSize ? h("p", {}, t("result.size", values)) : null,
-        cut.isText ? (isCompany ? null : button) : h("p", {}, t("check.notText")),
+        cut.isText ? (isDirect ? button : null) : h("p", {}, t("check.notText")),
         testList(result, request, t, lang),
       ),
       whoBox(text, companies, t, t("check.clean"), make),
@@ -96,6 +105,8 @@ export function drawCheck({ request, companies, t, lang, makeCode }) {
 
   async function useCamera() {
     if (stopCamera) return closeCamera();
+    clear();
+    output.replaceChildren();
     const video = h("video", { playsinline: true, muted: true });
     video.muted = true;
     live.replaceChildren(

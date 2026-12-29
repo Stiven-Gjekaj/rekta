@@ -65,8 +65,8 @@ export function contentBox(text, t) {
   return h("section", {}, h("h3", {}, t("result.content")), h("pre", {}, showHidden(text)), copy);
 }
 
-// Say who controls the code. `useFinal` receives the final address when the
-// code goes through a company. The page gives no link to open.
+// Say who controls the code. When the code is not direct, ask for the final
+// address and give it to `useFinal`. The page gives no link to open.
 export function whoBox(text, companies, t, button, useFinal) {
   const who = whoControls(text, companies);
   const values = { company: who.company };
@@ -78,7 +78,7 @@ export function whoBox(text, companies, t, button, useFinal) {
     h("p", { class: "answer" }, t(`who.${who.kind}`, values)),
     who.host ? h("p", {}, t("result.opens", { host: who.host })) : null,
     h("p", {}, t(`who.${key}`, values)),
-    who.kind === "company" ? finalForm(companies, t, button, useFinal) : null,
+    who.kind !== "direct" ? finalForm(companies, t, button, useFinal) : null,
   );
 }
 
