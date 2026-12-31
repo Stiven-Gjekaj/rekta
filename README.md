@@ -6,7 +6,7 @@
 
 _One page makes codes, one page checks them, and nothing leaves your browser._
 
-[![CI](https://img.shields.io/github/actions/workflow/status/Stiven-Gjekaj/rekta/ci.yml?branch=main&style=for-the-badge&label=ci&labelColor=00653b&logo=githubactions&logoColor=ffffff)](https://github.com/Stiven-Gjekaj/rekta/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/ZeroWarnings/rekta/ci.yml?branch=main&style=for-the-badge&label=ci&labelColor=00653b&logo=githubactions&logoColor=ffffff)](https://github.com/ZeroWarnings/rekta/actions/workflows/ci.yml)
 ![JavaScript](https://img.shields.io/badge/javascript-00653b?style=for-the-badge&logo=javascript&logoColor=ffffff)
 ![No build step](https://img.shields.io/badge/no_build_step-1a7a50?style=for-the-badge)
 ![Works offline](https://img.shields.io/badge/works_offline-338f66?style=for-the-badge)
@@ -14,7 +14,7 @@ _One page makes codes, one page checks them, and nothing leaves your browser._
 [![GPL-3.0 licence](https://img.shields.io/badge/gpl--3.0_licence-b35c00?style=for-the-badge)](LICENSE)
 
 <p align="center">
-  <a href="https://stiven-gjekaj.github.io/rekta/"><b>Open the page</b></a> |
+  <a href="https://zerowarnings.github.io/rekta/"><b>Open the page</b></a> |
   <a href="#make-a-code"><b>Make a code</b></a> |
   <a href="#check-a-code"><b>Check a code</b></a> |
   <a href="#privacy"><b>Privacy</b></a> |
@@ -65,7 +65,7 @@ There is no redirect, no expiry, and no account.
 
 ## Make a code
 
-1. Open **[stiven-gjekaj.github.io/rekta](https://stiven-gjekaj.github.io/rekta/)**.
+1. Open **[zerowarnings.github.io/rekta](https://zerowarnings.github.io/rekta/)**.
 2. Select **Link**, **Wi-Fi**, **Contact**, or **Text**, and fill in the form.
 3. Give the width on paper and the distance from the phone.
    You can also select a color and add a small logo.
@@ -207,5 +207,5 @@ Project Authors is the typeface, under the SIL Open Font License 1.1.
 "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
 
 <div align="center">
-<sub>Check it before you print it. <a href="https://stiven-gjekaj.github.io/rekta/">Open the page</a>.</sub>
+<sub>Check it before you print it. <a href="https://zerowarnings.github.io/rekta/">Open the page</a>.</sub>
 </div>

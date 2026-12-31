@@ -14,7 +14,7 @@
 
 ## Ask a question or report a problem
 
-- Search the existing [issues](https://github.com/Stiven-Gjekaj/rekta/issues)
+- Search the existing [issues](https://github.com/ZeroWarnings/rekta/issues)
   first.
 - If a print passed the tests and a phone cannot scan it, open a bug report.
   Give the width, the distance, and the model of the phone.

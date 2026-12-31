@@ -20,7 +20,7 @@ Before you start a large change, open an issue to agree on the approach.
 You need Python 3 for the local server and Node.js 22 or later for the tests.
 There is nothing to install and nothing to build.
 
-    git clone https://github.com/Stiven-Gjekaj/rekta
+    git clone https://github.com/ZeroWarnings/rekta
     cd rekta
     npm start
 
