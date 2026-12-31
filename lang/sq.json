@@ -6,7 +6,7 @@
     "check": "Kontrollo një kod",
     "language": "Gjuha",
     "privacy": "Gjithçka ndodh në këtë shfletues. Teksti dhe pamjet e tua nuk shkojnë askund, dhe nuk ka llogari.",
-    "source": "Kodi burimor është në GitHub: Stiven-Gjekaj/rekta. Licenca: GPL-3.0.",
+    "source": "Kodi burimor është në GitHub: ZeroWarnings/rekta. Licenca: GPL-3.0.",
     "loadError": "Faqja nuk u ngarkua plotësisht. Kontrollo lidhjen me internetin, pastaj ngarkoje përsëri."
   },
   "make": {

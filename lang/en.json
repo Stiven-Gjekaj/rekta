@@ -6,7 +6,7 @@
     "check": "Check a code",
     "language": "Language",
     "privacy": "Everything happens in this browser. Your text and your pictures go nowhere, and there is no account.",
-    "source": "The source code is on GitHub: Stiven-Gjekaj/rekta. License: GPL-3.0.",
+    "source": "The source code is on GitHub: ZeroWarnings/rekta. License: GPL-3.0.",
     "loadError": "The page did not load fully. Check your internet connection, then load the page again."
   },
   "make": {
