@@ -4,6 +4,9 @@
 
 # Contributing to Rekta
 
+Read the [rules of the ZeroWarnings organization](https://github.com/ZeroWarnings/.github/blob/main/CONTRIBUTING.md) first.
+They apply to this repository too.
+
 Contributions of all kinds are welcome: a new company, a new print test, a new
 language, a better translation, and a report from a real print.
 
